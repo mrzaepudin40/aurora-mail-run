@@ -1,0 +1,1 @@
+{"description":"Aurora Mail Run — fly the lighthouse mail through dawn, storm and aurora. A complete offline browser flight game.","engines":{"node":">=22.18"},"license":"MIT","name":"aurora-mail-run","scripts":{"hand-in":"mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts","start":"node serve.ts","test":"node --test tests/game.test.mjs"},"type":"module","version":"1.0.0"}

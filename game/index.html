@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurora Mail Run — lighthouse seaplane flight game</title>
+<meta name="description" content="Fly the lighthouse mail through dawn, storm and aurora. 8 seaplanes, 14 routes, 814 gates, 6 modes. Keyboard and mouse, offline.">
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    background: #07182b; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  #game { display: block; width: 100vw; height: 100vh; cursor: crosshair; }
+  #fallback {
+    position: fixed; inset: auto 16px 16px 16px; color: #dff6ff;
+    background: rgba(6, 22, 36, 0.85); border: 1px solid #3ef2c5; border-radius: 14px;
+    padding: 14px 18px; font-size: 15px; line-height: 1.5;
+  }
+  #fallback strong { color: #ffd166; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Aurora Mail Run flight game canvas"></canvas>
+<noscript>
+  <div id="fallback"><strong>Aurora Mail Run</strong> needs JavaScript to fly.
+  Enable it, then use WASD or the mouse to steer your seaplane through the lighthouse gates.</div>
+</noscript>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
