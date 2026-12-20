@@ -42,6 +42,18 @@ export const AIRCRAFT = [
   { id: 'orca', name: 'Orca O-15', role: 'Ocean crossing flagship', speed: 0.88, agility: 0.7, cargo: 12, hull: 0.92,
     blurb: 'Black and white and built for the longest water on the chart.',
     paint: { body: '#f8f9fa', accent: '#111111', wing: '#212529', glass: '#90e0ef' } },
+  { id: 'phoenix', name: 'Phoenix P-16', role: 'Volcano courier', speed: 0.84, agility: 0.8, cargo: 7, hull: 0.9,
+    blurb: 'Heat-shielded floats for ashfall runs over the caldera.',
+    paint: { body: '#370617', accent: '#faa307', wing: '#9d0208', glass: '#ffba08' } },
+  { id: 'auroraqueen', name: 'Aurora Queen A-17', role: 'Polar flagship', speed: 0.92, agility: 0.84, cargo: 9, hull: 0.86,
+    blurb: 'The flagship of the night post, crowned in aurora green.',
+    paint: { body: '#081c15', accent: '#52b788', wing: '#1b4332', glass: '#b7e4c7' } },
+  { id: 'treasurehunter', name: 'Treasure T-18', role: 'Chart-and-compass hunter', speed: 0.78, agility: 0.9, cargo: 6, hull: 0.7,
+    blurb: 'Old charts, brass compass, and a nose for buried gold.',
+    paint: { body: '#7f4f24', accent: '#ffd60a', wing: '#936639', glass: '#caf0f8' } },
+  { id: 'comet', name: 'Comet C-19', role: 'Record breaker', speed: 1.0, agility: 0.94, cargo: 3, hull: 0.6,
+    blurb: 'Built to beat the sunrise from one lighthouse to the next.',
+    paint: { body: '#03045e', accent: '#00b4d8', wing: '#0077b6', glass: '#caf0f8' } },
 ];
 
 export const LIVERIES = [
@@ -51,7 +63,9 @@ export const LIVERIES = [
   'Festival Magenta', 'Deep Lagoon', 'Ember Black', 'Paper Plane', 'Lighthouse Stripe',
   'Winter Camo', 'Tidepool', 'Volcano Ash', 'Meadow Green', 'Rainbow Post', 'Fireworks Night',
   'Lantern Festival', 'Orca Black', 'Condor Rescue', 'Merlin Show', 'Golden Hour', 'Silver Mist',
-  'Copper Canyon', 'Emerald Fjord', 'Ruby Regatta', 'Sapphire Night',
+  'Copper Canyon', 'Emerald Fjord', 'Ruby Regatta', 'Sapphire Night', 'Phoenix Ember', 'Aurora Crown',
+  'Treasure Map', 'Comet Trail', 'Whale Song', 'Castle Stone', 'Glacier Arch', 'Searchlight',
+  'Formation Five', 'Golden Gate', 'Midnight Sun', 'Harbour Festival',
 ];
 
 export const BIOMES = {
@@ -84,6 +98,10 @@ export const ROUTES = [
   { id: 'r16', name: 'Lantern Night Post', biome: 'lagoon', from: 'Firefly Quay', to: 'Moonrise Isle', legs: 58, wind: 0.25, traffic: 0.8, note: 'A river of floating lanterns lights the way home.' },
   { id: 'r17', name: 'Airshow Bay Circuit', biome: 'tropic', from: 'Showground Bay', to: 'Showground Bay', legs: 46, wind: 0.2, traffic: 1.0, note: 'Smoke, fireworks and ten thousand cheering hats.' },
   { id: 'r18', name: 'Aurora Crown Expedition', biome: 'aurora', from: 'Crown Station', to: 'Zenith Light', legs: 84, wind: 0.6, traffic: 0.2, note: 'The crown of the polar night, for master pilots only.' },
+  { id: 'r19', name: 'Whale Song Crossing', biome: 'tropic', from: 'Songbay', to: 'Fluke Island', legs: 54, wind: 0.3, traffic: 0.75, note: 'Fly with the whales on their ancient road.' },
+  { id: 'r20', name: 'Castle Rock Post', biome: 'autumn', from: 'Castle Rock', to: 'Bannerfield', legs: 50, wind: 0.4, traffic: 0.45, note: 'Deliver the royal mail past towers and banners.' },
+  { id: 'r21', name: 'Glacier Arch Run', biome: 'arctic', from: 'Archhaven', to: 'Blue Cathedral', legs: 62, wind: 0.5, traffic: 0.25, note: 'Through arches of blue ice older than the towns.' },
+  { id: 'r22', name: 'Grand Lighthouse Tour', biome: 'fjord', from: 'First Light', to: 'Last Light', legs: 96, wind: 0.55, traffic: 0.85, note: 'Every lighthouse on the chart in one legendary tour.' },
 ];
 
 export const MODES = [
@@ -95,6 +113,8 @@ export const MODES = [
   { id: 'free', name: 'Free Flight', icon: '☁', desc: 'No clock, no gates. Explore, buzz the balloons, chase the aurora.' },
   { id: 'airshow', name: 'Airshow', icon: '🎆', desc: 'Smoke trails, fireworks and crowd-pleasing gates over the bay.' },
   { id: 'nightpost', name: 'Night Post', icon: '🏮', desc: 'Lantern-lit midnight deliveries between sleeping lighthouse towns.' },
+  { id: 'formation', name: 'Formation Display', icon: '✈', desc: 'Hold the V with the display team through smoke and fireworks.' },
+  { id: 'treasure', name: 'Treasure Hunt', icon: '🗺', desc: 'Golden gates hide chart fragments. Collect them all, find the gold.' },
 ];
 
 export const RIVALS = [
@@ -110,6 +130,10 @@ export const RIVALS = [
   { name: 'Diego Sol', call: 'EMBER', skill: 0.89, colour: '#ff8500' },
   { name: 'Mei Chen', call: 'LANTERN', skill: 0.85, colour: '#ffe66d' },
   { name: 'Kofi Mensah', call: 'TRADEWIND', skill: 0.82, colour: '#95d5b2' },
+  { name: 'Ingrid Solberg', call: 'GLACIER', skill: 0.94, colour: '#caf0f8' },
+  { name: 'Rafael Ortiz', call: 'PHOENIX', skill: 0.9, colour: '#faa307' },
+  { name: 'Yuki Mori', call: 'COMET', skill: 0.87, colour: '#00b4d8' },
+  { name: 'Captain Wren', call: 'OLD LIGHT', skill: 0.84, colour: '#e9c46a' },
 ];
 
 export const WEATHER = [

@@ -16,15 +16,17 @@ strip while eight rival pilots chase your regatta score.
 
 ## What's inside
 
-- **12 seaplanes** — Tern, Kestrel, Albatross, Puffin, Osprey, Skua, Heron,
-  the champion Gannet, Merlin, Condor, Firefly and Orca, each with its own speed, agility, cargo and paint
-- **18 routes, 1,054 gates** — Dawn Fjord Post, Aurora Letter Line, Ember
+- **16 seaplanes** — Tern, Kestrel, Albatross, Puffin, Osprey, Skua, Heron,
+  the champion Gannet, Merlin, Condor, Firefly, Orca,
+  Phoenix, Aurora Queen, Treasure and Comet, each with its own speed, agility, cargo and paint
+- **22 routes, 1,316 gates** — Dawn Fjord Post, Aurora Letter Line, Ember
   Canyon Courier, Coral Atoll Express, Ashfall Medicine Run, the Long White
   Night and more, across 8 biomes (fjord, aurora, canyon, tropic, volcano,
   autumn, arctic, lagoon)
-- **8 modes** — Mail Run, Ring Trial (60 gates), Rescue Drop, Storm Courier,
-  Landing Challenge, Free Flight, Airshow and Night Post
-- **36 liveries**, 12 named rival pilots — three of them flying
+- **10 modes** — Mail Run, Ring Trial (60 gates), Rescue Drop, Storm Courier,
+  Landing Challenge, Free Flight, Airshow, Night Post,
+  Formation Display and Treasure Hunt
+- **48 liveries**, 16 named rival pilots — three of them flying
   beside you with smoke trails and name plates with a regatta board, star ratings
   and persistent best scores
 - **Three cameras** — chase, a fully lit cockpit with six working gauges and
@@ -33,7 +35,8 @@ strip while eight rival pilots chase your regatta score.
   chains, lighthouse towns with lit windows, rotating lighthouse beams,
   sailboats, hot-air balloons, windmills, buoys, pine forests, bird flocks,
   thermals, rain squalls, gusts, aurora ribbons, rainbow arches,
-  floating lanterns, fireworks and wingtip contrails
+  floating lanterns, fireworks, wingtip contrails, a formation
+  display team, breaching whales, castle towers, searchlights and shooting stars
 - **Flight model** — throttle/energy trade-offs, banking turns, stalls,
   g-force, fuel, hull damage, centre-gate combo multiplier up to ×8,
   scored water landings (Silk to Boat ride)

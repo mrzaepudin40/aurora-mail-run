@@ -74,6 +74,9 @@ export class Renderer {
     this.drawLanterns(state);
     this.drawThermals(state);
     this.drawRivalPlanes(state);
+    this.drawFormationTeam(state);
+    this.drawWhales(state);
+    this.drawSearchlights(state);
     this.drawFireworks(state);
     this.drawGates(state);
     this.drawBirds(state);
@@ -108,6 +111,7 @@ export class Renderer {
     }
     if (state.route.biome === 'aurora' || state.route.biome === 'arctic') this.drawAurora(state);
     if (['fjord', 'tropic', 'autumn'].includes(state.route.biome)) this.drawRainbow(state);
+    if (['aurora', 'lagoon', 'arctic', 'volcano'].includes(state.route.biome)) this.drawShootingStars(state);
     // Sun / moon with halo, drifting against heading.
     const sunX = W * 0.72 - Math.sin(state.plane.heading) * W * 0.18;
     const sunY = H * 0.2 + state.plane.pitch * H * 0.3;
@@ -169,6 +173,22 @@ export class Renderer {
     }
   }
 
+
+  drawShootingStars(state) {
+    const ctx = this.ctx;
+    for (let i = 0; i < 3; i++) {
+      const cycle = (state.time * 0.14 + i * 0.37) % 1;
+      const x = this.W * (0.15 + cycle * 0.7);
+      const y = this.H * (0.06 + i * 0.07 + cycle * 0.12);
+      const tail = ctx.createLinearGradient(x, y, x - 130, y - 46);
+      tail.addColorStop(0, 'rgba(255,255,255,0.95)');
+      tail.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.strokeStyle = tail; ctx.lineWidth = 3; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 130, y - 46); ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(x, y, 3.2, 0, Math.PI * 2); ctx.fill();
+    }
+  }
 
   drawRainbow(state) {
     const ctx = this.ctx;
@@ -258,6 +278,99 @@ export class Renderer {
         ctx.fillStyle = '#ffffff';
         ctx.fillText(rival.name, pt.x, pt.y - s * 1.05 + 17);
       }
+    }
+  }
+
+
+  drawFormationTeam(state) {
+    if (!['formation', 'airshow', 'mail'].includes(state.mode.id)) return;
+    const ctx = this.ctx;
+    const gate = state.course.gates[Math.min(state.gateIndex, state.course.gates.length - 1)];
+    if (!gate) return;
+    const offsets = [[-1, 1], [1, 1], [-2, 2], [2, 2]];
+    const colours = ['#ff5d8f', '#3ef2c5', '#ffd60a', '#4cc9f0'];
+    offsets.forEach(([side, row], i) => {
+      const ahead = 0.34 + row * 0.1;
+      const lateral = side * (300 + row * 210);
+      const wx = state.plane.x + (gate.x - state.plane.x) * ahead + Math.cos(state.plane.heading) * lateral;
+      const wy = state.plane.y + (gate.y - state.plane.y) * ahead - Math.sin(state.plane.heading) * lateral;
+      const pt = this.project(state, wx, wy, gate.altitude + 40 - row * 30);
+      if (!pt || pt.forward < 300) return;
+      const s = clamp(pt.scale * 52, 7, 36);
+      ctx.save(); ctx.translate(pt.x, pt.y);
+      ctx.rotate(Math.sin(state.time * 1.6 + i) * 0.3);
+      ctx.strokeStyle = colours[i]; ctx.globalAlpha = 0.8; ctx.lineWidth = Math.max(2, s * 0.16);
+      ctx.beginPath(); ctx.moveTo(0, s * 0.3);
+      ctx.quadraticCurveTo(-side * s * 1.2, s * 1.1, -side * s * 2.4, s * 2.2);
+      ctx.stroke(); ctx.globalAlpha = 1;
+      ctx.fillStyle = colours[i];
+      ctx.beginPath(); ctx.moveTo(-s * 1.5, -s * 0.1); ctx.lineTo(s * 1.5, -s * 0.1);
+      ctx.lineTo(s * 1.3, s * 0.18); ctx.lineTo(-s * 1.3, s * 0.18); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.ellipse(0, 0, s * 0.3, s * 0.48, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    });
+  }
+
+  drawWhales(state) {
+    if (!['tropic', 'lagoon', 'fjord'].includes(state.route.biome)) return;
+    const ctx = this.ctx;
+    for (let i = 0; i < 4; i++) {
+      const gate = state.course.gates[(state.gateIndex + i * 3) % state.course.gates.length];
+      const wx = gate.x + Math.sin(i * 4.7) * 1900;
+      const wy = gate.y + Math.cos(i * 3.9) * 1900;
+      const breach = Math.max(0, Math.sin(state.time * 0.55 + i * 1.9));
+      const pt = this.project(state, wx, wy, 10 + breach * 130);
+      if (!pt || pt.forward < 500 || pt.forward > 9000) continue;
+      const s = clamp(pt.scale * 210, 12, 110);
+      ctx.save(); ctx.translate(pt.x, pt.y); ctx.rotate(-breach * 0.5);
+      ctx.fillStyle = '#355070';
+      ctx.beginPath(); ctx.ellipse(0, 0, s * 1.15, s * 0.34, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#6d8ea0';
+      ctx.beginPath(); ctx.ellipse(s * 0.08, s * 0.14, s * 0.95, s * 0.2, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#355070';
+      ctx.beginPath(); ctx.moveTo(-s * 1.05, 0); ctx.lineTo(-s * 1.55, -s * 0.42);
+      ctx.lineTo(-s * 1.42, s * 0.05); ctx.lineTo(-s * 1.6, s * 0.38); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(s * 0.78, -s * 0.1, Math.max(1.6, s * 0.05), 0, Math.PI * 2); ctx.fill();
+      // Spout.
+      ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = Math.max(1.5, s * 0.045);
+      for (let d = -2; d <= 2; d++) {
+        ctx.beginPath(); ctx.moveTo(s * 0.55, -s * 0.3);
+        ctx.quadraticCurveTo(s * (0.55 + d * 0.16), -s * 0.95, s * (0.55 + d * 0.3), -s * 0.55);
+        ctx.stroke();
+      }
+      ctx.restore();
+      // Splash ring.
+      ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(pt.x, pt.y + s * 0.42, s * (1.25 + breach * 0.4), s * 0.2, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+  }
+
+  drawSearchlights(state) {
+    const night = ['aurora', 'lagoon', 'volcano', 'arctic'].includes(state.route.biome)
+      || ['nightpost', 'airshow', 'formation'].includes(state.mode.id);
+    if (!night) return;
+    const ctx = this.ctx;
+    for (let i = 0; i < 5; i++) {
+      const gate = state.course.gates[(state.gateIndex + i * 2) % state.course.gates.length];
+      const wx = gate.x + Math.sin(i * 6.1) * 2200;
+      const wy = gate.y + Math.cos(i * 5.3) * 2200;
+      const base = this.project(state, wx, wy, 30);
+      if (!base || base.forward < 600 || base.forward > 10000) continue;
+      const sweep = Math.sin(state.time * 0.45 + i * 1.7) * this.W * 0.16;
+      const topX = base.x + sweep;
+      const topY = base.y - this.H * 0.62;
+      const beam = ctx.createLinearGradient(base.x, base.y, topX, topY);
+      beam.addColorStop(0, 'rgba(255,244,190,0.34)');
+      beam.addColorStop(1, 'rgba(255,244,190,0)');
+      ctx.fillStyle = beam;
+      ctx.beginPath();
+      ctx.moveTo(base.x - 5, base.y); ctx.lineTo(topX - this.W * 0.045, topY);
+      ctx.lineTo(topX + this.W * 0.045, topY); ctx.lineTo(base.x + 5, base.y);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#fff6cf';
+      ctx.beginPath(); ctx.arc(base.x, base.y, 4.5, 0, Math.PI * 2); ctx.fill();
     }
   }
 
@@ -517,6 +630,27 @@ export class Renderer {
         ctx.fillRect(-3.5 * s, -48 * s, 11 * s, 48 * s);
       }
       ctx.restore();
+    } else if (item.kind === 'castle') {
+      ctx.fillStyle = '#8d99ae';
+      ctx.fillRect(-38 * s, -104 * s, 76 * s, 104 * s);
+      ctx.fillRect(-58 * s, -138 * s, 34 * s, 138 * s);
+      ctx.fillRect(24 * s, -138 * s, 34 * s, 138 * s);
+      ctx.fillStyle = '#5a189a';
+      for (const tx of [-58, 24]) {
+        ctx.beginPath(); ctx.moveTo(tx * s - 5 * s, -138 * s);
+        ctx.lineTo((tx + 17) * s, -182 * s); ctx.lineTo((tx + 39) * s, -138 * s); ctx.closePath(); ctx.fill();
+      }
+      ctx.fillStyle = '#ffd60a';
+      for (const [wx, wy] of [[-46, -112], [36, -112], [-8, -84], [12, -58], [-24, -40]]) {
+        ctx.fillRect(wx * s, wy * s, 11 * s, 15 * s);
+      }
+      ctx.fillStyle = '#3a2e39';
+      ctx.beginPath(); ctx.arc(0, 0, 17 * s, Math.PI, 0); ctx.fill();
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(1.4, 2.4 * s);
+      ctx.beginPath(); ctx.moveTo(-41 * s, -182 * s); ctx.lineTo(-41 * s, -214 * s); ctx.stroke();
+      ctx.fillStyle = '#ef476f';
+      ctx.beginPath(); ctx.moveTo(-41 * s, -214 * s); ctx.lineTo(-8 * s, -204 * s);
+      ctx.lineTo(-41 * s, -194 * s); ctx.closePath(); ctx.fill();
     } else if (item.kind === 'buoy') {
       const bob = Math.sin(state.time * 1.8 + item.phase) * 3 * s;
       ctx.translate(0, bob);
@@ -660,6 +794,20 @@ export class Renderer {
         ctx.ellipse(Math.cos(a) * (120 + (i % 5) * 26), 118 + Math.abs(Math.sin(a)) * 26, 26, 7, a * 0.3, 0, Math.PI * 2);
         ctx.fill();
       }
+    }
+    // Golden sparkles in the slipstream.
+    for (let i = 0; i < 26; i++) {
+      const t = ((state.time * 0.9 + i / 26) % 1);
+      const sx = Math.sin(i * 12.9898) * 150 * t;
+      const sy = 60 + t * 230;
+      const r = 2 + (1 - t) * 5;
+      ctx.save(); ctx.translate(sx, sy); ctx.rotate(state.time * 3 + i);
+      ctx.fillStyle = `rgba(255,214,10,${0.9 - t * 0.8})`;
+      ctx.beginPath();
+      ctx.moveTo(0, -r * 1.8); ctx.lineTo(r * 0.45, -r * 0.45); ctx.lineTo(r * 1.8, 0);
+      ctx.lineTo(r * 0.45, r * 0.45); ctx.lineTo(0, r * 1.8); ctx.lineTo(-r * 0.45, r * 0.45);
+      ctx.lineTo(-r * 1.8, 0); ctx.lineTo(-r * 0.45, -r * 0.45); ctx.closePath(); ctx.fill();
+      ctx.restore();
     }
     // Contrails streaming from both wingtips.
     for (const side of [-1, 1]) {

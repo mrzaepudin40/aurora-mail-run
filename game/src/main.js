@@ -65,7 +65,7 @@ function say(text, seconds = 2.6) {
 function weatherForMode() {
   if (state.mode.id === 'storm') return WEATHER[3];
   if (state.mode.id === 'nightpost') return WEATHER[4];
-  if (state.mode.id === 'airshow') return WEATHER[0];
+  if (state.mode.id === 'airshow' || state.mode.id === 'formation') return WEATHER[0];
   if (state.route.biome === 'aurora') return WEATHER[4];
   if (state.route.wind > 0.75) return WEATHER[2];
   if (state.route.wind > 0.4) return WEATHER[1];
@@ -308,7 +308,7 @@ function handleAction(action) {
   else if (action === 'help') state.screen = 'help';
   else if (action === 'mute') { state.muted = sound.toggleMute(); }
   else if (action === 'livery-prev') {
-    state.liveryIndex = (state.liveryIndex + 1) % 36;
+    state.liveryIndex = (state.liveryIndex + 1) % 48;
     say('Livery changed', 1.2);
   } else if (action.startsWith('aircraft:')) {
     state.aircraft = aircraftById(action.slice(9));
@@ -375,10 +375,10 @@ canvas.addEventListener('touchmove', (event) => {
 // cover shots show chase/cockpit/wing views, gates, strip and lit HUD.
 function poseForShot(shot) {
   const poses = {
-    1: { route: 'r15', mode: 'mail', aircraft: 'gannet', camera: 'chase', gate: 4, back: 820, score: 1840, elapsed: 96 },
-    2: { route: 'r16', mode: 'nightpost', aircraft: 'firefly', camera: 'cockpit', gate: 7, back: 780, score: 3260, elapsed: 171 },
-    3: { route: 'r17', mode: 'airshow', aircraft: 'merlin', camera: 'wing', gate: 5, back: 860, score: 2480, elapsed: 128 },
-    4: { route: 'r04', mode: 'landing', aircraft: 'gannet', camera: 'chase', gate: 18, back: 840, score: 5120, elapsed: 264 },
+    1: { route: 'r22', mode: 'formation', aircraft: 'comet', camera: 'chase', gate: 4, back: 820, score: 1840, elapsed: 96 },
+    2: { route: 'r18', mode: 'nightpost', aircraft: 'auroraqueen', camera: 'cockpit', gate: 7, back: 780, score: 3260, elapsed: 171 },
+    3: { route: 'r17', mode: 'formation', aircraft: 'merlin', camera: 'wing', gate: 5, back: 860, score: 2480, elapsed: 128 },
+    4: { route: 'r19', mode: 'treasure', aircraft: 'treasurehunter', camera: 'chase', gate: 18, back: 840, score: 5120, elapsed: 264 },
   };
   const pose = poses[shot] || poses[1];
   state.route = routeById(pose.route);
