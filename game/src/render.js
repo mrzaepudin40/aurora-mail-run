@@ -71,7 +71,10 @@ export class Renderer {
     this.drawTerrain(state);
     this.drawStrip(state);
     this.drawScenery(state);
+    this.drawLanterns(state);
     this.drawThermals(state);
+    this.drawRivalPlanes(state);
+    this.drawFireworks(state);
     this.drawGates(state);
     this.drawBirds(state);
     ctx.restore();
@@ -104,6 +107,7 @@ export class Renderer {
       ctx.globalAlpha = 1;
     }
     if (state.route.biome === 'aurora' || state.route.biome === 'arctic') this.drawAurora(state);
+    if (['fjord', 'tropic', 'autumn'].includes(state.route.biome)) this.drawRainbow(state);
     // Sun / moon with halo, drifting against heading.
     const sunX = W * 0.72 - Math.sin(state.plane.heading) * W * 0.18;
     const sunY = H * 0.2 + state.plane.pitch * H * 0.3;
@@ -163,6 +167,131 @@ export class Renderer {
       grad.addColorStop(0, colours[0]); grad.addColorStop(1, colours[1]);
       ctx.fillStyle = grad; ctx.fill();
     }
+  }
+
+
+  drawRainbow(state) {
+    const ctx = this.ctx;
+    const cx = this.W * 0.3 - Math.sin(state.plane.heading) * this.W * 0.1;
+    const cy = this.horizonY + this.H * 0.06;
+    const bands = ['rgba(255,70,70,0.34)', 'rgba(255,160,60,0.34)', 'rgba(255,230,90,0.34)',
+      'rgba(90,220,120,0.32)', 'rgba(80,170,255,0.32)', 'rgba(170,110,255,0.3)'];
+    bands.forEach((colour, i) => {
+      ctx.beginPath();
+      ctx.arc(cx, cy, this.H * (0.52 - i * 0.022), Math.PI * 1.02, Math.PI * 1.98);
+      ctx.strokeStyle = colour;
+      ctx.lineWidth = this.H * 0.021;
+      ctx.stroke();
+    });
+  }
+
+  drawLanterns(state) {
+    const night = ['aurora', 'lagoon', 'volcano'].includes(state.route.biome) || state.mode.id === 'nightpost';
+    if (!night) return;
+    const ctx = this.ctx;
+    for (let i = 0; i < 70; i++) {
+      const gate = state.course.gates[(state.gateIndex + (i % 14)) % state.course.gates.length];
+      const wx = gate.x + Math.sin(i * 12.9898) * 1700;
+      const wy = gate.y + Math.cos(i * 78.233) * 1700;
+      const alt = 120 + ((i * 37) % 420) + Math.sin(state.time * 0.7 + i) * 18;
+      const pt = this.project(state, wx, wy, alt);
+      if (!pt || pt.forward < 400 || pt.forward > 9000) continue;
+      const r = Math.max(2.5, pt.scale * 42);
+      const glow = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, r * 3.2);
+      glow.addColorStop(0, 'rgba(255,210,110,0.85)');
+      glow.addColorStop(0.35, 'rgba(255,160,70,0.35)');
+      glow.addColorStop(1, 'rgba(255,140,60,0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, r * 3.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff3c4';
+      roundRect(ctx, pt.x - r * 0.55, pt.y - r * 0.75, r * 1.1, r * 1.5, r * 0.4);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(160,80,20,0.7)'; ctx.lineWidth = Math.max(1, r * 0.12); ctx.stroke();
+    }
+  }
+
+  drawRivalPlanes(state) {
+    if (state.mode.id === 'free') return;
+    const ctx = this.ctx;
+    const rivals = [
+      { name: 'FREYA · AURORA QUEEN', colour: '#80ffdb', lateral: -520, ahead: 0.55, lift: 90 },
+      { name: 'MARen · LANTERN-1'.toUpperCase(), colour: '#ffd166', lateral: 560, ahead: 0.8, lift: -60 },
+      { name: 'ILYA · NORTHWIND', colour: '#4cc9f0', lateral: 240, ahead: 1.25, lift: 170 },
+    ];
+    const gate = state.course.gates[Math.min(state.gateIndex, state.course.gates.length - 1)];
+    if (!gate) return;
+    for (const rival of rivals) {
+      const wx = state.plane.x + (gate.x - state.plane.x) * rival.ahead
+        + Math.cos(state.plane.heading) * rival.lateral;
+      const wy = state.plane.y + (gate.y - state.plane.y) * rival.ahead
+        - Math.sin(state.plane.heading) * rival.lateral;
+      const pt = this.project(state, wx, wy, gate.altitude + rival.lift);
+      if (!pt || pt.forward < 350 || pt.forward > 8000) continue;
+      const s = clamp(pt.scale * 58, 8, 42);
+      ctx.save(); ctx.translate(pt.x, pt.y);
+      ctx.rotate(Math.sin(state.time * 1.3 + rival.lateral) * 0.24);
+      // Smoke trail.
+      ctx.strokeStyle = rival.colour; ctx.globalAlpha = 0.55;
+      ctx.lineWidth = Math.max(1.5, s * 0.09);
+      ctx.beginPath(); ctx.moveTo(-s * 0.2, s * 0.24);
+      ctx.quadraticCurveTo(-s * 1.5, s * 0.55, -s * 2.9, s * 0.4 + Math.sin(state.time * 3 + rival.lateral) * s * 0.14);
+      ctx.stroke(); ctx.globalAlpha = 1;
+      // Mini seaplane, rear view.
+      ctx.fillStyle = rival.colour;
+      ctx.beginPath(); ctx.moveTo(-s * 1.55, -s * 0.12); ctx.lineTo(s * 1.55, -s * 0.12);
+      ctx.lineTo(s * 1.34, s * 0.16); ctx.lineTo(-s * 1.34, s * 0.16); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#f8f9fa';
+      ctx.beginPath(); ctx.ellipse(0, 0, s * 0.3, s * 0.46, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = rival.colour;
+      ctx.fillRect(-s * 0.72, s * 0.42, s * 0.44, s * 0.16);
+      ctx.fillRect(s * 0.28, s * 0.42, s * 0.44, s * 0.16);
+      ctx.beginPath(); ctx.moveTo(-s * 0.5, s * 0.34); ctx.lineTo(s * 0.5, s * 0.34);
+      ctx.lineTo(s * 0.36, s * 0.5); ctx.lineTo(-s * 0.36, s * 0.5); ctx.closePath(); ctx.fill();
+      ctx.restore();
+      if (s > 22) {
+        ctx.font = `800 ${clamp(s * 0.34, 11, 19)}px system-ui, sans-serif`;
+        ctx.textAlign = 'center';
+        const w = ctx.measureText(rival.name).width + 18;
+        roundRect(ctx, pt.x - w / 2, pt.y - s * 1.05, w, 24, 8);
+        ctx.fillStyle = 'rgba(6,22,36,0.72)'; ctx.fill();
+        ctx.strokeStyle = rival.colour; ctx.lineWidth = 1.6; ctx.stroke();
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(rival.name, pt.x, pt.y - s * 1.05 + 17);
+      }
+    }
+  }
+
+  drawFireworks(state) {
+    const show = state.mode.id === 'airshow' || state.route.biome === 'lagoon' || state.gateIndex >= state.course.gates.length;
+    if (!show) return;
+    const ctx = this.ctx;
+    const colours = ['#ffd60a', '#ff5d8f', '#3ef2c5', '#4cc9f0', '#ff8500', '#c77dff'];
+    for (let burst = 0; burst < 5; burst++) {
+      const cycle = (state.time * 0.32 + burst * 0.23) % 1;
+      const gate = state.course.gates[Math.min(state.gateIndex + burst, state.course.gates.length - 1)];
+      if (!gate) continue;
+      const wx = gate.x + Math.sin(burst * 2.4) * 1500;
+      const wy = gate.y + Math.cos(burst * 1.7) * 1200;
+      const pt = this.project(state, wx, wy, gate.altitude + 520);
+      if (!pt || pt.forward < 600 || pt.forward > 11000) continue;
+      const radius = cycle * clamp(pt.scale * 620, 30, 190);
+      ctx.save(); ctx.translate(pt.x, pt.y);
+      ctx.globalAlpha = Math.max(0, 1 - cycle * 1.15);
+      for (let i = 0; i < 26; i++) {
+        const a = (i / 26) * Math.PI * 2 + burst;
+        ctx.strokeStyle = colours[(i + burst) % colours.length];
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * radius * 0.55, Math.sin(a) * radius * 0.55 + cycle * cycle * 42);
+        ctx.lineTo(Math.cos(a) * radius, Math.sin(a) * radius + cycle * cycle * 58);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(Math.cos(a) * radius, Math.sin(a) * radius + cycle * cycle * 58, 2.6, 0, Math.PI * 2);
+        ctx.fillStyle = colours[(i + burst) % colours.length]; ctx.fill();
+      }
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1;
   }
 
   terrainColour(state, height, shade, wx, wy) {
@@ -532,6 +661,20 @@ export class Renderer {
         ctx.fill();
       }
     }
+    // Contrails streaming from both wingtips.
+    for (const side of [-1, 1]) {
+      const trail = ctx.createLinearGradient(side * 320, -20, side * 520, 190);
+      trail.addColorStop(0, 'rgba(255,255,255,0.75)');
+      trail.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.strokeStyle = trail; ctx.lineCap = 'round';
+      for (let i = 0; i < 3; i++) {
+        ctx.lineWidth = 7 - i * 2;
+        ctx.beginPath();
+        ctx.moveTo(side * 326, -18 + i * 5);
+        ctx.quadraticCurveTo(side * (420 + i * 26), 70 + i * 22, side * (500 + i * 44), 196 + i * 30);
+        ctx.stroke();
+      }
+    }
     // Tailplane and fin.
     ctx.fillStyle = paint.wing;
     ctx.beginPath(); ctx.moveTo(-118, 34); ctx.lineTo(118, 34); ctx.lineTo(88, 58); ctx.lineTo(-88, 58); ctx.closePath(); ctx.fill();
@@ -883,7 +1026,7 @@ export class Renderer {
     const mins = Math.floor(state.elapsed / 60), secs = Math.floor(state.elapsed % 60);
     ctx.fillText(`⏱ ${mins}:${String(secs).padStart(2, '0')}   ✉ cargo ${p.cargo}   ⛽ ${Math.round(p.fuel)}%`, W - 36, H - 58);
     ctx.fillStyle = '#bfe3f2'; ctx.font = '700 14px system-ui, sans-serif';
-    ctx.fillText(`${state.aircraft.name} · ${state.weather.name} · wind ${state.windLabel}`, W - 36, H - 34);
+    ctx.fillText(`${state.aircraft.name} · ${state.weather.name} · wind ${state.windLabel}${state.combo > 1 ? ` · COMBO ×${state.combo}` : ''}`, W - 36, H - 34);
     }
     // Next-gate target marker with distance.
     const gate = state.course.gates[state.gateIndex];

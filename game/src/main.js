@@ -38,6 +38,7 @@ const state = {
   hideHud: true,
   windLabel: 'NW 8 kt',
   results: null,
+  combo: 1,
   splits: [],
   crates: [],
   finished: false,
@@ -63,6 +64,8 @@ function say(text, seconds = 2.6) {
 
 function weatherForMode() {
   if (state.mode.id === 'storm') return WEATHER[3];
+  if (state.mode.id === 'nightpost') return WEATHER[4];
+  if (state.mode.id === 'airshow') return WEATHER[0];
   if (state.route.biome === 'aurora') return WEATHER[4];
   if (state.route.wind > 0.75) return WEATHER[2];
   if (state.route.wind > 0.4) return WEATHER[1];
@@ -85,6 +88,7 @@ function setupFlight() {
   state.splits = [];
   state.crates = [];
   state.finished = false;
+  state.combo = 1;
   state.crashTimer = 0;
   state.results = null;
   const windDeg = Math.round((state.route.wind * 140 + 40) % 360);
@@ -99,7 +103,7 @@ function viewState() {
     weather: state.weather, score: state.score, elapsed: state.elapsed,
     message: state.message, messageUntil: state.messageUntil,
     flash: state.flash, terrainWarning: state.terrainWarning,
-    windLabel: state.windLabel, hideHud: state.hideHud,
+    windLabel: state.windLabel, hideHud: state.hideHud, combo: state.combo,
   };
 }
 
@@ -247,11 +251,12 @@ function updateFlying(dt) {
   if (gate && state.mode.id !== 'free') {
     const check = gatePassed(plane, gate, prevPlane);
     if (check.passed) {
-      const points = check.centre ? 420 : 260;
+      state.combo = check.centre ? Math.min(8, state.combo + 1) : Math.max(1, state.combo);
+      const points = (check.centre ? 420 : 260) * state.combo;
       state.score += points + (gate.kind === 'bonus' ? 240 : 0);
       state.flash = check.centre ? 1 : 0.55;
       sound.gateChime(check.centre);
-      say(check.centre ? `◎ CENTRE! Gate ${gate.index + 1} +${points}` : `◎ Gate ${gate.index + 1} clear +${points}`, 2.2);
+      say(check.centre ? `◎ CENTRE ×${state.combo}! Gate ${gate.index + 1} +${points}` : `◎ Gate ${gate.index + 1} clear +${points}`, 2.2);
       advanceGate(gate, check.centre);
     }
   }
@@ -303,7 +308,7 @@ function handleAction(action) {
   else if (action === 'help') state.screen = 'help';
   else if (action === 'mute') { state.muted = sound.toggleMute(); }
   else if (action === 'livery-prev') {
-    state.liveryIndex = (state.liveryIndex + 1) % 24;
+    state.liveryIndex = (state.liveryIndex + 1) % 36;
     say('Livery changed', 1.2);
   } else if (action.startsWith('aircraft:')) {
     state.aircraft = aircraftById(action.slice(9));
@@ -370,9 +375,9 @@ canvas.addEventListener('touchmove', (event) => {
 // cover shots show chase/cockpit/wing views, gates, strip and lit HUD.
 function poseForShot(shot) {
   const poses = {
-    1: { route: 'r01', mode: 'mail', aircraft: 'tern', camera: 'chase', gate: 4, back: 820, score: 1840, elapsed: 96 },
-    2: { route: 'r02', mode: 'mail', aircraft: 'skua', camera: 'cockpit', gate: 7, back: 780, score: 3260, elapsed: 171 },
-    3: { route: 'r03', mode: 'rescue', aircraft: 'heron', camera: 'wing', gate: 5, back: 860, score: 2480, elapsed: 128 },
+    1: { route: 'r15', mode: 'mail', aircraft: 'gannet', camera: 'chase', gate: 4, back: 820, score: 1840, elapsed: 96 },
+    2: { route: 'r16', mode: 'nightpost', aircraft: 'firefly', camera: 'cockpit', gate: 7, back: 780, score: 3260, elapsed: 171 },
+    3: { route: 'r17', mode: 'airshow', aircraft: 'merlin', camera: 'wing', gate: 5, back: 860, score: 2480, elapsed: 128 },
     4: { route: 'r04', mode: 'landing', aircraft: 'gannet', camera: 'chase', gate: 18, back: 840, score: 5120, elapsed: 264 },
   };
   const pose = poses[shot] || poses[1];
@@ -405,6 +410,7 @@ function poseForShot(shot) {
   plane.roll = shot === 3 ? -0.34 : 0.18;
   plane.pitch = shot === 4 ? -0.03 : 0.04;
   plane.fuel = 76;
+  state.combo = 4;
   state.time = 42.5;
   say(pose.stripApproach ? '⚓ Final approach — lighthouse water strip' : `◎ Gate ${state.gateIndex + 1} ahead — thread the ring!`, 30);
 }

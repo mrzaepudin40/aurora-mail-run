@@ -30,6 +30,18 @@ export const AIRCRAFT = [
   { id: 'gannet', name: 'Gannet G-11', role: 'Champion racer', speed: 1.0, agility: 0.9, cargo: 4, hull: 0.62,
     blurb: 'The regatta winner three years running. Handle with respect and both hands.',
     paint: { body: '#ffffff', accent: '#d90429', wing: '#14213d', glass: '#8ecae6' } },
+  { id: 'merlin', name: 'Merlin M-13', role: 'Airshow showplane', speed: 0.9, agility: 1.0, cargo: 2, hull: 0.55,
+    blurb: 'Smoke trails, barrel rolls and a crowd that never sits down.',
+    paint: { body: '#ffea00', accent: '#6a00f4', wing: '#ff8500', glass: '#caf0f8' } },
+  { id: 'condor', name: 'Condor C-14', role: 'Heavy rescue lifter', speed: 0.58, agility: 0.5, cargo: 18, hull: 1.0,
+    blurb: 'Lifts a whole field hospital. Lands like a falling cathedral, gently.',
+    paint: { body: '#dee2e6', accent: '#c1121f', wing: '#495057', glass: '#a2d2ff' } },
+  { id: 'firefly', name: 'Firefly F-6', role: 'Night post runner', speed: 0.8, agility: 0.86, cargo: 5, hull: 0.68,
+    blurb: 'Lantern-lit wings for the midnight mail between sleeping towns.',
+    paint: { body: '#10002b', accent: '#ffea00', wing: '#3c096c', glass: '#ffe66d' } },
+  { id: 'orca', name: 'Orca O-15', role: 'Ocean crossing flagship', speed: 0.88, agility: 0.7, cargo: 12, hull: 0.92,
+    blurb: 'Black and white and built for the longest water on the chart.',
+    paint: { body: '#f8f9fa', accent: '#111111', wing: '#212529', glass: '#90e0ef' } },
 ];
 
 export const LIVERIES = [
@@ -37,7 +49,9 @@ export const LIVERIES = [
   'Midnight Post', 'Sunrise Gold', 'Glacier White', 'Canyon Clay', 'Storm Olive',
   'Lantern Amber', 'Polar Mint', 'Coral Reef', 'Ink & Brass', 'Cloud Grey',
   'Festival Magenta', 'Deep Lagoon', 'Ember Black', 'Paper Plane', 'Lighthouse Stripe',
-  'Winter Camo', 'Tidepool', 'Volcano Ash', 'Meadow Green',
+  'Winter Camo', 'Tidepool', 'Volcano Ash', 'Meadow Green', 'Rainbow Post', 'Fireworks Night',
+  'Lantern Festival', 'Orca Black', 'Condor Rescue', 'Merlin Show', 'Golden Hour', 'Silver Mist',
+  'Copper Canyon', 'Emerald Fjord', 'Ruby Regatta', 'Sapphire Night',
 ];
 
 export const BIOMES = {
@@ -66,6 +80,10 @@ export const ROUTES = [
   { id: 'r12', name: 'Monsoon Post', biome: 'tropic', from: 'Rainharbour', to: 'Monsoon Cay', legs: 62, wind: 0.9, traffic: 0.6, note: 'Rain squalls, sudden calms and very wet mail.' },
   { id: 'r13', name: 'The Long White Night', biome: 'arctic', from: 'Aurora Station', to: 'Last Light', legs: 80, wind: 0.65, traffic: 0.15, note: 'The longest route on the board. Bring cocoa.' },
   { id: 'r14', name: 'Regatta Grand Tour', biome: 'lagoon', from: 'Champion Quay', to: 'Champion Quay', legs: 68, wind: 0.4, traffic: 1.0, note: 'Every rival, every balloon, one golden trophy.' },
+  { id: 'r15', name: 'Rainbow Fjord Run', biome: 'fjord', from: 'Prism Harbour', to: 'Spectrum Light', legs: 52, wind: 0.3, traffic: 0.55, note: 'Chase the rainbow arch from gate to gate.' },
+  { id: 'r16', name: 'Lantern Night Post', biome: 'lagoon', from: 'Firefly Quay', to: 'Moonrise Isle', legs: 58, wind: 0.25, traffic: 0.8, note: 'A river of floating lanterns lights the way home.' },
+  { id: 'r17', name: 'Airshow Bay Circuit', biome: 'tropic', from: 'Showground Bay', to: 'Showground Bay', legs: 46, wind: 0.2, traffic: 1.0, note: 'Smoke, fireworks and ten thousand cheering hats.' },
+  { id: 'r18', name: 'Aurora Crown Expedition', biome: 'aurora', from: 'Crown Station', to: 'Zenith Light', legs: 84, wind: 0.6, traffic: 0.2, note: 'The crown of the polar night, for master pilots only.' },
 ];
 
 export const MODES = [
@@ -75,6 +93,8 @@ export const MODES = [
   { id: 'storm', name: 'Storm Courier', icon: '⚡', desc: 'Gusts, rain squalls and thermals. Deliver before the weather closes in.' },
   { id: 'landing', name: 'Landing Challenge', icon: '⚓', desc: 'Short strips, crosswinds and water landings scored on gentleness.' },
   { id: 'free', name: 'Free Flight', icon: '☁', desc: 'No clock, no gates. Explore, buzz the balloons, chase the aurora.' },
+  { id: 'airshow', name: 'Airshow', icon: '🎆', desc: 'Smoke trails, fireworks and crowd-pleasing gates over the bay.' },
+  { id: 'nightpost', name: 'Night Post', icon: '🏮', desc: 'Lantern-lit midnight deliveries between sleeping lighthouse towns.' },
 ];
 
 export const RIVALS = [
@@ -86,6 +106,10 @@ export const RIVALS = [
   { name: 'Bram Dekker', call: 'TIDEWATER', skill: 0.83, colour: '#2a9d8f' },
   { name: 'Lucia Mar', call: 'FIREFLY', skill: 0.80, colour: '#ff5d8f' },
   { name: 'Old Fenwick', call: 'GREY GULL', skill: 0.77, colour: '#adb5bd' },
+  { name: 'Freya Lind', call: 'AURORA QUEEN', skill: 0.95, colour: '#80ffdb' },
+  { name: 'Diego Sol', call: 'EMBER', skill: 0.89, colour: '#ff8500' },
+  { name: 'Mei Chen', call: 'LANTERN', skill: 0.85, colour: '#ffe66d' },
+  { name: 'Kofi Mensah', call: 'TRADEWIND', skill: 0.82, colour: '#95d5b2' },
 ];
 
 export const WEATHER = [

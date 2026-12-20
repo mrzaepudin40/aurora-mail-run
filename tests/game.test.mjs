@@ -7,13 +7,13 @@ import { buildCourse, buildScenery, buildStrip, terrainHeight, courseLength, has
 import { createPlane, stepPlane, gatePassed, landingScore, dropAccuracy, headingDegrees, compassPoint, rivalProgress } from '../game/src/physics.js';
 
 test('catalogue is large and complete', () => {
-  assert.equal(AIRCRAFT.length, 8);
-  assert.equal(ROUTES.length, 14);
-  assert.equal(MODES.length, 6);
-  assert.equal(LIVERIES.length, 24);
-  assert.equal(RIVALS.length, 8);
-  assert.ok(totalLegs() >= 750, `total gates ${totalLegs()}`);
-  assert.match(catalogueSummary(), /8 aircraft/);
+  assert.equal(AIRCRAFT.length, 12);
+  assert.equal(ROUTES.length, 18);
+  assert.equal(MODES.length, 8);
+  assert.equal(LIVERIES.length, 36);
+  assert.equal(RIVALS.length, 12);
+  assert.ok(totalLegs() >= 1000, `total gates ${totalLegs()}`);
+  assert.match(catalogueSummary(), /12 aircraft/);
   const ids = new Set([...AIRCRAFT, ...ROUTES, ...MODES].map((x) => x.id));
   assert.equal(ids.size, AIRCRAFT.length + ROUTES.length + MODES.length);
 });

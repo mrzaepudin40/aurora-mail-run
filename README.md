@@ -16,24 +16,27 @@ strip while eight rival pilots chase your regatta score.
 
 ## What's inside
 
-- **8 seaplanes** — Tern, Kestrel, Albatross, Puffin, Osprey, Skua, Heron and
-  the champion Gannet, each with its own speed, agility, cargo and paint
-- **14 routes, 814 gates** — Dawn Fjord Post, Aurora Letter Line, Ember
+- **12 seaplanes** — Tern, Kestrel, Albatross, Puffin, Osprey, Skua, Heron,
+  the champion Gannet, Merlin, Condor, Firefly and Orca, each with its own speed, agility, cargo and paint
+- **18 routes, 1,054 gates** — Dawn Fjord Post, Aurora Letter Line, Ember
   Canyon Courier, Coral Atoll Express, Ashfall Medicine Run, the Long White
   Night and more, across 8 biomes (fjord, aurora, canyon, tropic, volcano,
   autumn, arctic, lagoon)
-- **6 modes** — Mail Run, Ring Trial (60 gates), Rescue Drop, Storm Courier,
-  Landing Challenge and Free Flight
-- **24 liveries**, 8 named rival pilots with a regatta board, star ratings
+- **8 modes** — Mail Run, Ring Trial (60 gates), Rescue Drop, Storm Courier,
+  Landing Challenge, Free Flight, Airshow and Night Post
+- **36 liveries**, 12 named rival pilots — three of them flying
+  beside you with smoke trails and name plates with a regatta board, star ratings
   and persistent best scores
 - **Three cameras** — chase, a fully lit cockpit with six working gauges and
   an artificial horizon, and a wing view
 - **A living world** — projected heightfield terrain with coasts and island
   chains, lighthouse towns with lit windows, rotating lighthouse beams,
   sailboats, hot-air balloons, windmills, buoys, pine forests, bird flocks,
-  thermals, rain squalls, gusts and aurora ribbons
+  thermals, rain squalls, gusts, aurora ribbons, rainbow arches,
+  floating lanterns, fireworks and wingtip contrails
 - **Flight model** — throttle/energy trade-offs, banking turns, stalls,
-  g-force, fuel, hull damage, scored water landings (Silk to Boat ride)
+  g-force, fuel, hull damage, centre-gate combo multiplier up to ×8,
+  scored water landings (Silk to Boat ride)
 - **Synthesised sound** — engine, wind, gate chimes, drop whistle, splash
   and a harbour-bell fanfare, all WebAudio, no audio files
 - **HUD** — compass tape, airspeed and altitude tapes, vertical speed,

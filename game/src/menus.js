@@ -84,18 +84,18 @@ export class Menus {
   }
 
   drawHangar(ctx, W, H, state) {
-    const { px, py, pw, ph } = this.panel(ctx, W, H, '🛩 THE HANGAR', 'Eight seaplanes, twenty-four liveries — pick your mailplane');
-    const cols = 4, cardW = (pw - 70) / cols, cardH = 168;
+    const { px, py, pw, ph } = this.panel(ctx, W, H, '🛩 THE HANGAR', 'Twelve seaplanes, thirty-six liveries — pick your mailplane');
+    const cols = 4, cardW = (pw - 70) / cols, cardH = 130;
     AIRCRAFT.forEach((plane, i) => {
       const x = px + 26 + (i % cols) * (cardW + 6);
-      const y = py + 112 + Math.floor(i / cols) * (cardH + 12);
+      const y = py + 104 + Math.floor(i / cols) * (cardH + 9);
       const selected = plane.id === state.aircraft.id;
       roundRect(ctx, x, y, cardW, cardH, 16);
       ctx.fillStyle = selected ? 'rgba(13,90,70,0.95)' : 'rgba(16,44,68,0.95)'; ctx.fill();
       ctx.strokeStyle = selected ? '#ffd60a' : 'rgba(142,202,230,0.6)';
       ctx.lineWidth = selected ? 3.5 : 2; ctx.stroke();
       // Mini plane portrait.
-      ctx.save(); ctx.translate(x + cardW / 2, y + 52);
+      ctx.save(); ctx.translate(x + cardW / 2, y + 40); ctx.scale(0.78, 0.78);
       ctx.fillStyle = plane.paint.wing;
       ctx.beginPath(); ctx.moveTo(-74, 6); ctx.lineTo(74, 6); ctx.lineTo(58, 22); ctx.lineTo(-58, 22); ctx.closePath(); ctx.fill();
       ctx.fillStyle = plane.paint.body;
@@ -109,11 +109,11 @@ export class Menus {
       ctx.restore();
       ctx.textAlign = 'center';
       ctx.fillStyle = '#ffffff'; ctx.font = '900 19px system-ui, sans-serif';
-      ctx.fillText(plane.name, x + cardW / 2, y + 112);
+      ctx.fillText(plane.name, x + cardW / 2, y + 88);
       ctx.fillStyle = '#ffd166'; ctx.font = '700 14px system-ui, sans-serif';
-      ctx.fillText(plane.role, x + cardW / 2, y + 132);
+      ctx.fillText(plane.role, x + cardW / 2, y + 106);
       ctx.fillStyle = '#bfe3f2'; ctx.font = '600 13px system-ui, sans-serif';
-      ctx.fillText(`SPD ${Math.round(plane.speed * 100)} · AGI ${Math.round(plane.agility * 100)} · CARGO ${plane.cargo}`, x + cardW / 2, y + 152);
+      ctx.fillText(`SPD ${Math.round(plane.speed * 100)} · AGI ${Math.round(plane.agility * 100)} · CARGO ${plane.cargo}`, x + cardW / 2, y + 122);
       this.regions.push({ x, y, w: cardW, h: cardH, action: 'aircraft:' + plane.id });
     });
     const ly = py + ph - 76;
@@ -124,11 +124,11 @@ export class Menus {
   }
 
   drawRoutes(ctx, W, H, state) {
-    const { px, py, pw, ph } = this.panel(ctx, W, H, '🗺 ROUTE BOARD', 'Fourteen lighthouse routes — dawn fjords to the long white night');
-    const cols = 2, cardW = (pw - 64) / cols, cardH = 58;
+    const { px, py, pw, ph } = this.panel(ctx, W, H, '🗺 ROUTE BOARD', 'Eighteen lighthouse routes — dawn fjords to the aurora crown');
+    const cols = 2, cardW = (pw - 64) / cols, cardH = 45;
     ROUTES.forEach((route, i) => {
       const x = px + 24 + (i % cols) * (cardW + 16);
-      const y = py + 108 + Math.floor(i / cols) * (cardH + 8);
+      const y = py + 102 + Math.floor(i / cols) * (cardH + 6);
       const selected = route.id === state.route.id;
       roundRect(ctx, x, y, cardW, cardH, 13);
       ctx.fillStyle = selected ? 'rgba(13,90,70,0.95)' : 'rgba(16,44,68,0.92)'; ctx.fill();
@@ -144,17 +144,17 @@ export class Menus {
       ctx.fillStyle = biome.sun; ctx.fill();
       ctx.textAlign = 'left';
       ctx.fillStyle = '#ffffff'; ctx.font = '900 18px system-ui, sans-serif';
-      ctx.fillText(route.name, x + 76, y + 25);
+      ctx.fillText(route.name, x + 76, y + 20);
       ctx.fillStyle = '#bfe3f2'; ctx.font = '600 13.5px system-ui, sans-serif';
-      ctx.fillText(`${route.from} → ${route.to} · ${route.legs} gates · ${biome.label}`, x + 76, y + 46);
+      ctx.fillText(`${route.from} → ${route.to} · ${route.legs} gates · ${biome.label}`, x + 76, y + 38);
       this.regions.push({ x, y, w: cardW, h: cardH, action: 'route:' + route.id });
     });
     this.button(ctx, px + pw - 236, py + ph - 70, 206, 52, '✔ Done', 'title', { fill: '#0d7a5f', strong: true });
   }
 
   drawModes(ctx, W, H, state) {
-    const { px, py, pw, ph } = this.panel(ctx, W, H, '✉ CHOOSE YOUR DUTY', 'Six ways to earn your wings on the lighthouse line');
-    const cols = 3, cardW = (pw - 76) / cols, cardH = 196;
+    const { px, py, pw, ph } = this.panel(ctx, W, H, '✉ CHOOSE YOUR DUTY', 'Eight ways to earn your wings on the lighthouse line');
+    const cols = 4, cardW = (pw - 88) / cols, cardH = 196;
     MODES.forEach((mode, i) => {
       const x = px + 26 + (i % cols) * (cardW + 12);
       const y = py + 118 + Math.floor(i / cols) * (cardH + 14);
